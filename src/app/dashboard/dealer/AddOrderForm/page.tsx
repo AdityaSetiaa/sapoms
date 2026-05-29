@@ -242,7 +242,7 @@ function AddOrderPageInner() {
       const packSize    = localMeta?.packSize ?? (item as any).packSize ?? 1;
       const cartPrice   = Number(item.price);
       const apiPrice    = match ? Number(match.product_price) : 0;
-      const price       = cartPrice > 0 ? cartPrice : apiPrice;
+      const price       = cartPrice > 0 ? cartPrice/100 : apiPrice;
 
       return {
         key:           i + 1,
@@ -381,7 +381,7 @@ function AddOrderPageInner() {
     const payload = arr1.filter(r => r.productname).map(r => ({
       productname:   r.productname,
       producQuanity: String(r.producQuanity),
-      price:         String(r.price),
+      price:         String(r.price/100),
       remarks:       r.variantCode ? `Cat. No: ${r.variantCode}` : "",
     }));
     const fd = new FormData();
